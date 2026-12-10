@@ -11,3 +11,6 @@ obj/
 
 # OS
 .DS_Store
+
+# Dossiers de travail des agents
+.revue/

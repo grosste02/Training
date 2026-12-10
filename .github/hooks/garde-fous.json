@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "hooks": {
+    "preToolUse": [
+      {
+        "type": "command",
+        "bash": "bash .github/hooks/scripts/garde-fou.sh",
+        "powershell": "& \"$env:ProgramFiles\\Git\\bin\\bash.exe\" .github/hooks/scripts/garde-fou.sh",
+        "cwd": ".",
+        "timeoutSec": 120
+      }
+    ],
+    "postToolUse": [
+      {
+        "type": "command",
+        "bash": "bash .github/hooks/scripts/journaliser.sh",
+        "powershell": "& \"$env:ProgramFiles\\Git\\bin\\bash.exe\" .github/hooks/scripts/journaliser.sh",
+        "cwd": ".",
+        "timeoutSec": 10
+      }
+    ],
+    "postToolUseFailure": [
+      {
+        "type": "command",
+        "bash": "bash .github/hooks/scripts/journaliser.sh",
+        "powershell": "& \"$env:ProgramFiles\\Git\\bin\\bash.exe\" .github/hooks/scripts/journaliser.sh",
+        "cwd": ".",
+        "timeoutSec": 10
+      }
+    ]
+  }
+}
